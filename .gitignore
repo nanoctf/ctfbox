@@ -1,0 +1,15 @@
+
+# Unified build output
+/dist/
+
+# GoReleaser outputs
+/Apps/ffuf/dist/
+/Apps/hash-identify/dist/
+
+# Temporary packaging
+/package-tmp/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,6 @@
+[submodule "Apps/ffuf"]
+	path = Apps/ffuf
+	url = https://github.com/ffuf/ffuf.git
+[submodule "Apps/subfinder"]
+	path = Apps/subfinder
+	url = https://github.com/projectdiscovery/subfinder.git
