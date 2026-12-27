@@ -4,3 +4,6 @@
 [submodule "Apps/subfinder"]
 	path = Apps/subfinder
 	url = https://github.com/projectdiscovery/subfinder.git
+[submodule "Apps/httpx"]
+	path = Apps/httpx
+	url = https://github.com/projectdiscovery/httpx.git
