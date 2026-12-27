@@ -6,7 +6,7 @@ ROOT="$(git rev-parse --show-toplevel)"
 STAGING="$ROOT/dist/staging"
 RELEASES="$ROOT/dist/releases"
 
-TOOLS=(ffuf hash-identify nano-cli subfinder)
+TOOLS=(ffuf hash-identify nan subfinder)
 
 mkdir -p "$RELEASES"
 
