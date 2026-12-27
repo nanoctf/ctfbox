@@ -11,7 +11,7 @@ import (
 
 func main() {
 	if err := cli.New().Execute(); err != nil {
-		fmt.Fprintln(os.Stderr, "nano:", err)
+		fmt.Fprintln(os.Stderr, "nan:", err)
 
 		var exitErr *ffuf.ExitCodeError
 		if errors.As(err, &exitErr) {

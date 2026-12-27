@@ -6,32 +6,32 @@ its command implementation and static metadata.
 ## Requirements
 
 - Go 1.23+
-- `ffuf` installed and available on `PATH` to use `nano ffuf`
+- `ffuf` installed and available on `PATH` to use `nan ffuf`
 
 ## Build
 
 ```sh
 go mod tidy
-go build -o nano .
+go build -o nan .
 ```
 
 ## Commands
 
 ```sh
-./nano help
-./nano ffuf -u https://example.com/FUZZ -w words.txt
-./nano ffuf help
-./nano inspect help
-./nano convert help
+./nan help
+./nan ffuf -u https://example.com/FUZZ -w words.txt
+./nan ffuf help
+./nan inspect help
+./nan convert help
 ```
 
-`nano ffuf` forwards arguments directly to the `ffuf` executable. Its stdin,
+`nan ffuf` forwards arguments directly to the `ffuf` executable. Its stdin,
 stdout, stderr, environment and exit status are preserved.
 
 Both `inspect` and `convert` are now implemented:
 
-- `nano inspect <target>` — runs `exiftool <target>` and prints its full metadata report.
-- `nano convert <file> [from <input-format>] to <output-format>` — converts files between formats (skeleton, ready for engine).
+- `nan inspect <target>` — runs `exiftool <target>` and prints its full metadata report.
+- `nan convert <file> [from <input-format>] to <output-format>` — converts files between formats (skeleton, ready for engine).
 
 ## Adding a tool
 
