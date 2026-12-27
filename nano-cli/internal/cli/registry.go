@@ -5,6 +5,7 @@ import (
 
 	"nano/internal/tools/convert"
 	"nano/internal/tools/ffuf"
+	"nano/internal/tools/httpx"
 	"nano/internal/tools/subfinder"
 )
 
@@ -31,5 +32,10 @@ var Tools = []Tool{
 		Name:        subfinder.Name,
 		Description: subfinder.Description,
 		Command:     subfinder.NewCommand(),
+	},
+	{
+		Name:        httpx.Name,
+		Description: httpx.Description,
+		Command:     httpx.NewCommand(),
 	},
 }
