@@ -40,8 +40,6 @@ build-all:
         linux/amd64 linux/386 linux/arm linux/arm64
         windows/amd64 windows/386 windows/arm64
         darwin/amd64 darwin/arm64
-        freebsd/amd64 freebsd/386
-        openbsd/amd64 openbsd/386 openbsd/arm openbsd/arm64
     )
 
     for target in "${targets[@]}"; do
