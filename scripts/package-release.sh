@@ -8,8 +8,12 @@ RELEASES="$ROOT/dist/releases"
 
 TOOLS=(ffuf hash-identify nano-cli subfinder)
 
-rm -rf "$RELEASES"
 mkdir -p "$RELEASES"
+
+# Remove only previously generated release archives.
+rm -f "$RELEASES"/ctfbox_*.tar.gz
+rm -f "$RELEASES"/ctfbox_*.zip
+rm -f "$RELEASES"/checksums.txt
 
 for platform in "$STAGING"/*; do
     [[ -d "$platform/bin" ]] || continue
@@ -18,6 +22,12 @@ for platform in "$STAGING"/*; do
     os="${target%-*}"
     arch="${target##*-}"
 
+    # Only package Linux, Windows and macOS.
+    case "$os" in
+        linux|windows|darwin) ;;
+        *) continue ;;
+    esac
+
     ext=""
     [[ "$os" == "windows" ]] && ext=".exe"
 
@@ -25,23 +35,21 @@ for platform in "$STAGING"/*; do
 
     for tool in "${TOOLS[@]}"; do
         if [[ ! -f "$platform/bin/$tool$ext" ]]; then
+            echo "Skipping $target: missing $tool$ext"
             complete=false
             break
         fi
     done
 
     if [[ "$complete" != true ]]; then
-        echo "Skipping incomplete target: $target"
         continue
     fi
 
-    echo "Packaging: $target"
+    echo "Packaging $target"
 
     if [[ "$os" == "windows" ]]; then
-        (
-            cd "$platform"
-            zip -qr "$RELEASES/ctfbox_${os}_${arch}.zip" bin
-        )
+        (cd "$platform" && zip -qr \
+            "$RELEASES/ctfbox_${os}_${arch}.zip" bin)
     else
         tar -czf "$RELEASES/ctfbox_${os}_${arch}.tar.gz" \
             -C "$platform" bin
@@ -58,4 +66,4 @@ fi
 sha256sum ctfbox_* > checksums.txt
 
 echo "Release packages:"
-ls -lh
+ls -lh ctfbox_*
